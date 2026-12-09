@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -51,8 +51,12 @@ jobs:
             -project ios/App/App.xcodeproj \
             -scheme App \
             -configuration Release \
+            -sdk iphoneos \
             -archivePath build/App.xcarchive \
+            ARCHS=arm64 \
+            VALID_ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
             ONLY_ACTIVE_ARCH=NO
 
       - name: 打包 IPA
