@@ -14,7 +14,7 @@ const config: CapacitorConfig = {
   webDir: 'www',
   server: {
     // 例：https://exam.your-domain.com  或  http://192.168.x.x:3000（仅限内网调试，真机跨网必须 https）
-    url: 'https://REPLACE-WITH-YOUR-SERVER',
+    url: 'https://4mkb35ed6r3z6.doubaoapps.com/app/app_17jreaffttd',
     cleartext: false,
     androidScheme: 'https',
   },
