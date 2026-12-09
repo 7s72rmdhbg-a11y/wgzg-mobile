@@ -1,0 +1,69 @@
+name: iOS 云端出包
+
+# 在 GitHub 托管的 macOS runner 上编译两个 Capacitor iOS 工程，
+# 产出未签名（CODE_SIGNING_ALLOWED=NO）IPA，供越狱设备经 TrollStore / AppSync / AltStore 安装。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - dir: entry-app
+            name: 准入登记
+            bundle: com.wgzg.registry
+          - dir: exam-app
+            name: 安全考试
+            bundle: com.wgzg.exam
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 安装前端依赖
+        working-directory: ${{ matrix.app.dir }}
+        run: npm ci || npm install
+
+      - name: 同步 Capacitor iOS 工程
+        working-directory: ${{ matrix.app.dir }}
+        run: npx cap sync ios
+
+      - name: 解析 SPM 依赖
+        working-directory: ${{ matrix.app.dir }}
+        run: xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App
+
+      - name: 归档构建（不签名）
+        working-directory: ${{ matrix.app.dir }}
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -archivePath build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: 打包 IPA
+        working-directory: ${{ matrix.app.dir }}
+        run: |
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app Payload/
+          zip -r ../${{ matrix.app.name }}_unsigned.ipa Payload
+          rm -rf Payload
+
+      - name: 上传 IPA 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app.name }}-iOS
+          path: ${{ matrix.app.dir }}/*_unsigned.ipa
