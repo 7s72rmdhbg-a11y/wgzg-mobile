@@ -65,11 +65,13 @@ jobs:
           rm -rf Payload
           mkdir -p Payload
           cp -R build/App.xcarchive/Products/Applications/App.app Payload/
-          zip -r ../${{ matrix.app.name }}_unsigned.ipa Payload
+          zip -qr "${{ matrix.app.name }}_unsigned.ipa" Payload
           rm -rf Payload
+          ls -lh *.ipa
 
       - name: 上传 IPA 产物
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.app.name }}-iOS
-          path: ${{ matrix.app.dir }}/*_unsigned.ipa
+          path: ${{ matrix.app.dir }}/*.ipa
+          if-no-files-found: error
