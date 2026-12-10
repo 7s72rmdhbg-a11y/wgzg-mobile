@@ -13,14 +13,14 @@ const config: CapacitorConfig = {
   appName: '安全考试',
   webDir: 'www',
   server: {
-    // 例：https://exam.your-domain.com  或  http://192.168.x.x:3000（仅限内网调试，真机跨网必须 https）
-    url: 'https://4mkb35ed6r3z6.doubaoapps.com/app/app_17jreaffttd',
-    cleartext: false,
+    // 局域网内网地址（与本机同一 Wi-Fi 才能访问）；外网需换成 https 域名
+    url: 'http://192.168.0.100:3001',
+    cleartext: true,
     androidScheme: 'https',
   },
   android: {
     webViewDebuggingEnabled: false,
-    allowMixedContent: false,
+    allowMixedContent: true,
   },
   ios: {
     // 全屏 WebView：让 WKWebView 按安全区自动缩进，避免标题被状态栏压住、底栏压 Home 横条
