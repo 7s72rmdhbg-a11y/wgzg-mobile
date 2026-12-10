@@ -23,6 +23,8 @@ const config: CapacitorConfig = {
     allowMixedContent: false,
   },
   ios: {
+    // 全屏 WebView：让 WKWebView 按安全区自动缩进，避免标题被状态栏压住、底栏压 Home 横条
+    contentInset: 'always',
     scheme: 'capacitor',
     limitsNavigationsToAppBoundDomains: false,
   },
