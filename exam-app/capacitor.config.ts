@@ -13,14 +13,14 @@ const config: CapacitorConfig = {
   appName: '安全考试',
   webDir: 'www',
   server: {
-    // 局域网内网地址（与本机同一 Wi-Fi 才能访问）；外网需换成 https 域名
-    url: 'http://192.168.0.100:3001',
-    cleartext: true,
+    // 线上（妙搭云端）地址：本地部署已暂停，App 走线上
+    url: 'https://4mkb35ed6r3z6.doubaoapps.com/app/app_17jreaffttd',
+    cleartext: false,
     androidScheme: 'https',
   },
   android: {
     webViewDebuggingEnabled: false,
-    allowMixedContent: true,
+    allowMixedContent: false,
   },
   ios: {
     // 全屏 WebView：让 WKWebView 按安全区自动缩进，避免标题被状态栏压住、底栏压 Home 横条
